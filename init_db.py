@@ -1,6 +1,11 @@
 import sqlite3
 
 def init_database():
+    """
+    Инициирует базу данных:
+    Таблицы: Пользователи, вопросы, наказания.
+    Связь многие ко многим между таблицей пользователи и вопросы, что бы исключить повторение вопросов для пользователей.
+    """
     try:
         con = sqlite3.connect('db.sqlite3')
         cur = con.cursor()
@@ -22,7 +27,8 @@ def init_database():
         cur.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id BIGINT PRIMARY KEY,
-                name VARCHAR(50) NOT NULL
+                name VARCHAR(50) NOT NULL,
+                admin BOOLEAN DEFAULT FALSE
                 )
             """)
 
