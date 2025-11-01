@@ -11,16 +11,18 @@ def init_database():
         cur = con.cursor()
         cur.execute("""
             CREATE TABLE IF NOT EXISTS questions (
-                id INTEGER AUTO_INCREMENT PRIMARY KEY,
+                id INTEGER PRIMARY KEY,
                 text TEXT NOT NULL,
-                answer VARCHAR(100) NOT NULL
+                answer VARCHAR(100) NOT NULL,
+                is_available BOOLEAN DEFAULT FALSE 
             )
             """)
 
         cur.execute("""
             CREATE TABLE IF NOT EXISTS punishments (
-                id INTEGER AUTO_INCREMENT PRIMARY KEY,
-                text TEXT NOT NULL
+                id INTEGER PRIMARY KEY,
+                text TEXT NOT NULL,
+                is_available BOOLEAN DEFAULT FALSE
             )
             """)
 
