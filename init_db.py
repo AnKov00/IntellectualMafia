@@ -1,0 +1,49 @@
+import sqlite3
+
+def init_database():
+    try:
+        con = sqlite3.connect('db.sqlite3')
+        cur = con.cursor()
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS questions (
+                id INTEGER AUTO_INCREMENT PRIMARY KEY,
+                text TEXT NOT NULL,
+                answer VARCHAR(100) NOT NULL
+            )
+            """)
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS punishments (
+                id INTEGER AUTO_INCREMENT PRIMARY KEY,
+                text TEXT NOT NULL
+            )
+            """)
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id BIGINT PRIMARY KEY,
+                name VARCHAR(50) NOT NULL
+                )
+            """)
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS user_questions (
+                user_id BIGINT,
+                question_id INTEGER,
+                PRIMARY KEY (user_id, question_id),
+                FOREIGN KEY (user_id) REFERENCES users(id),
+                FOREIGN KEY (question_id) REFERENCES questions(id)
+                )
+            """)
+        con.commit()
+        print("База успешно инициализирована")
+    
+    except sqlite3.Error as e:
+        print(f'Ошибка при создании базы данных: {e}')
+    
+    finally:
+        if con:
+            con.close()
+
+if __name__== '__main__':
+    init_database()
