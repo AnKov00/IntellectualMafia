@@ -1,6 +1,11 @@
 import sqlite3
 
 
+class Users:
+    def __init__(self, id, name) -> None:
+        self.id = id
+        self.name = name
+
 class ManagerDB:
     def __init__(self, db_path='db.sqlite3'):
         self.db_path = db_path
@@ -11,35 +16,35 @@ class ManagerDB:
         conn.row_factory = sqlite3.Row
         return conn
 
-    def add_user(self, user_id, name):
+    def add_user(self, user: Users):
         """Добавляет пользователя в базу данных"""
         with self.get_connect() as conn:
             cursor = conn.cursor()
             cursor.execute(
                 "INSERT OR IGNORE INTO users (id, name) VALUES (?, ?)",
-                (user_id, name)
+                (user.id, user.name)
             )
             conn.commit()
 
-    def add_question(self, text, answer):
+    def add_question(self, text, answer, user: Users):
         """Добавляет вопрос в базу данных"""
         with self.get_connect() as conn:
             cursor = conn.cursor()
                         
             cursor.execute(
-                "INSERT INTO questions (text, answer) VALUES (?, ?)",
-                (text, answer)
+                "INSERT INTO questions (text, answer, author) VALUES (?, ?)",
+                (text, answer, user.id)
             )
             conn.commit()
             return 'Вопрос будет добавлен после проверки администратором'        
 
-    def add_punishment(self, text):
+    def add_punishment(self, text, user: Users):
         """Добавляет наказание в базу данных"""
         with self.get_connect() as conn:
             cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO punishments (text) VALUES (?)",
-                (text,)
+                "INSERT INTO punishments (text, author) VALUES (?)",
+                (text, user.id)
             )
             conn.commit()
             return 'Наказание будет добавлено после проверки администратором'
@@ -75,9 +80,6 @@ class ManagerDB:
                 (count,)
             )
             return cursor.fetchall()
-
-class Users:
-    pass
 
 class GameSession:
     pass

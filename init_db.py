@@ -14,7 +14,8 @@ def init_database():
                 id INTEGER PRIMARY KEY,
                 text TEXT NOT NULL,
                 answer VARCHAR(100) NOT NULL,
-                is_available BOOLEAN DEFAULT FALSE 
+                is_available BOOLEAN DEFAULT FALSE,
+                author VARCHAR(255)
             )
             """)
 
@@ -22,7 +23,8 @@ def init_database():
             CREATE TABLE IF NOT EXISTS punishments (
                 id INTEGER PRIMARY KEY,
                 text TEXT NOT NULL,
-                is_available BOOLEAN DEFAULT FALSE
+                is_available BOOLEAN DEFAULT FALSE,
+                author VARCHAR(255)
             )
             """)
 
