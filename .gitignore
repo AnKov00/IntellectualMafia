@@ -1,4 +1,11 @@
-db.sqlite3
-.env
 venv/
-__pycache__/
+.venv/
+.pylintrc
+__pycach__/
+
+.vscode
+.idea
+.env
+
+db.sqlite3
+media/
